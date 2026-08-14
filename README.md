@@ -1,6 +1,14 @@
 # PDSP188x Dot Matrix Display Interfacing Library
 
 This library provides an interfacing API for displaying characters and numbers.
+<br>
+<br>
+
+<p align="center">
+  <img src="./media/pdsp188x-image.jpg" alt="PDSP188x" width="300">
+  <br>
+  PDSP188x Dot Matrix Display
+</p>
 
 ## Example Usage
 
