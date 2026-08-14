@@ -1,5 +1,7 @@
 # PDSP188x Dot Matrix Display Interfacing Library
 
+[![License](https://shields.io)](https://opensource.org/licenses/Apache-2.0)
+
 This library provides an interfacing API for displaying characters and numbers.
 <br>
 <br>
