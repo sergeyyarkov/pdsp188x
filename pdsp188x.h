@@ -1,9 +1,7 @@
 #if !defined(_PDSP188x_H_)
 #  define _PDSP188x_H_
 
-#  include <avr/io.h>
 #  include <stdlib.h>
-#  include <util/delay.h>
 
 #  ifdef __AVR__
 
@@ -35,6 +33,8 @@ typedef struct {
   void (*send_byte)(uint8_t byte);
   void (*write_char)(char c, uint8_t pos);
   void (*set_pins)(uint8_t set_mask, uint8_t pin, uint8_t state);
+  void (*delay_ms)(uint8_t ms);
+  void (*delay_us)(uint8_t us);
 } PDSP188x_DriverInterface_t;
 
 #  define PDSP188x_BRIGHTNESS_LEVEL_100 0x00

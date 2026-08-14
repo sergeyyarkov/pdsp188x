@@ -38,4 +38,17 @@ static void SendByte(uint8_t byte) {
   _delay_us(5);
 }
 
-const PDSP188x_DriverInterface_t PDSP188x_AVR_Driver = {.init = Init, .send_byte = SendByte, .set_pins = SetPins};
+static void DelayMS(uint8_t ms) {
+  while (ms--) {
+    _delay_ms(1);
+  }
+}
+
+static void DelayUS(uint8_t us) {
+  while (us--) {
+    _delay_us(1);
+  }
+}
+
+const PDSP188x_DriverInterface_t PDSP188x_AVR_Driver = {
+    .init = Init, .send_byte = SendByte, .set_pins = SetPins, .delay_ms = DelayMS, .delay_us = DelayUS};

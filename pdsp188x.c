@@ -11,12 +11,12 @@ static void ClearAddrLine(uint8_t pin_mask) { driver->set_pins(PDSP188x_ADDR_LIN
 #define MemSelectControlWord() SetAddrLine(A4)
 #define MemSelectNone() ClearAddrLine(A3 | A4)
 #define SetAddrNone() ClearAddrLine(A0 | A1 | A2 | A3 | A4)
-#define FlashCycle()   \
-  do {                 \
-    ClearDataLine(WR); \
-    _delay_us(1);      \
-    SetDataLine(WR);   \
-    _delay_us(1);      \
+#define FlashCycle()     \
+  do {                   \
+    ClearDataLine(WR);   \
+    driver->delay_us(1); \
+    SetDataLine(WR);     \
+    driver->delay_us(1); \
   } while (0)
 
 uint8_t pos = 0;
@@ -37,14 +37,14 @@ void PDSP188x_SetBrightness(uint8_t level) {
   SetAddrLine(A4);
   driver->send_byte(level);
   FlashCycle();
-  _delay_us(5);
+  driver->delay_us(5);
 }
 
 void PDSP188x_SendChar(char c, uint8_t digit) {
   if (driver == NULL || driver->send_byte == NULL) return;
 
   driver->send_byte(c);
-  _delay_us(1);
+  driver->delay_us(1);
   MemSelectCharRAM();
 
   /* digit set */
@@ -52,10 +52,10 @@ void PDSP188x_SendChar(char c, uint8_t digit) {
   if (digit & 0x02) SetAddrLine(A1);
   if (digit & 0x04) SetAddrLine(A2);
 
-  _delay_us(1);
+  driver->delay_us(1);
   FlashCycle();
   SetAddrNone();
-  _delay_us(1);
+  driver->delay_us(1);
 }
 
 void PDSP188x_Clear(void) {
@@ -79,6 +79,8 @@ void PDSP188x_SendStr(char *str) {
 }
 void PDSP188x_BlinkEn(uint8_t control) {
   uint8_t control_command = control ? 0x10 : 0;
+
+  if (driver == NULL || driver->send_byte == NULL) return;
 
   SetAddrNone();
   MemSelectControlWord();
