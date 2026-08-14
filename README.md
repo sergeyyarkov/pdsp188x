@@ -16,6 +16,12 @@ This library provides an interfacing API for displaying characters and numbers.
 
 This connection method uses a 595 shift register. For AVR MCUs, you need to connect the CLK, DATA, and LATCH pins to SCK, MOSI, and SS respectively. Connect the remaining pins to any GPIO pin.
 
+<p align="center">
+  <img src="./media/schematic.png" alt="Schematic" width="600">
+  <br>
+  Connection method with shift register
+</p>
+
 ## Example Usage
 
 1. Clone the repository and configure the port numbers inside the `config_{arch}.h` file.
